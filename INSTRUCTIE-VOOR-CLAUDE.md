@@ -286,7 +286,9 @@ Data. Loop ze met de gebruiker door, in deze volgorde:
    1-1-2027). In de attributen staan alle uren van vandaag en morgen (morgen vanaf ongeveer 13:00) in dezelfde vorm
    als de Nordpool-integratie: `today`, `tomorrow`, `raw_today`/`raw_tomorrow` met `start`, `end` en `value`, en
    `tomorrow_valid`. De macro *cheapest energy hours* (HACS) en de meeste prijsgrafieken lezen dat zonder
-   omrekenen. Bouw zo'n automatisering alleen als de gebruiker erom vraagt, en na een "ja" op het voorstel. Een
+   omrekenen. Elk tijdslot van de stroomprijs heeft ook de prijs in delen, zonder btw: `beurs`, `leverancier`,
+   `energiebelasting` en `btw` (samen precies `value`); de terugleverprijs heeft `beurs`. Voor een thuisaccu is het
+   verschil in `beurs` zuiverder dan in de all-in prijs. Bouw zo'n automatisering alleen als de gebruiker erom vraagt, en na een "ja" op het voorstel. Een
    voorbeeld voor de auto: een template-binary-sensor die aan staat als dit uur bij de N goedkoopste uren van
    `raw_today` hoort (gelijke prijzen tellen allemaal mee, dus bij een vast contract precies de daluren). De vroegere
    `binary_sensor.energiecontract_goedkoop_uur` bestaat sinds 17-11-2026 niet meer; de app haalt hem bij het
