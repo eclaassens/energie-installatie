@@ -1,4 +1,4 @@
-# Instellingen van de energie-app. Claude vult dit in; jij plakt alleen je token achter HA_TOKEN=.
+# Instellingen van de energie-app. Je assistent (ChatGPT of Claude) geeft je deze regels; jij plakt alleen je token achter HA_TOKEN=.
 # Hier staat alleen de verbinding. Welke sensoren de app gebruikt, je zonnepanelen en de gascorrectie
 # kies je straks in de app zelf, bij Beheer (Sensoren en Instellingen).
 

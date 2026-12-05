@@ -16,6 +16,23 @@ function Install-EnergieApp {
 
     function Stap($tekst) { Write-Host ""; Write-Host "== $tekst" -ForegroundColor Cyan }
     function Fout($tekst) { Write-Host $tekst -ForegroundColor Red }
+    # De versie die nu draait, bv. "32ad402 van 2026-12-05"; leeg als de app niet draait of te oud is om het te zeggen.
+    # Een assistent zoekt daarmee in WIJZIGINGEN.md op wat er sindsdien anders is.
+    function Versie {
+        try {
+            $s = Invoke-RestMethod -Uri 'http://localhost:8000/api/status' -TimeoutSec 10 -ErrorAction Stop
+            $r = "$($s.versie.revisie)"
+            if (-not $r) { return '' }
+            $tekst = $r.Substring(0, [Math]::Min(7, $r.Length))
+            $d = $s.versie.gebouwd
+            # PowerShell 7 maakt van een ISO-datum in JSON al een datum; Windows PowerShell 5.1 laat het tekst.
+            if ($d -is [datetime]) { $d = $d.ToString('yyyy-MM-dd') } else { $d = "$d" }
+            if ($d) { $tekst += ' van ' + $d.Substring(0, [Math]::Min(10, $d.Length)) }
+            return $tekst
+        } catch {
+            return ''
+        }
+    }
 
     # 1. Docker Desktop
     Stap 'Docker Desktop controleren'
@@ -78,7 +95,7 @@ function Install-EnergieApp {
     if ($invullen) {
         Write-Host ''
         Write-Host 'Kladblok gaat open met de instellingen:' -ForegroundColor Yellow
-        Write-Host ' - vervang alles door de regels die Claude je gaf (of vul ze in);'
+        Write-Host ' - vervang alles door de regels die je assistent (ChatGPT of Claude) je gaf, of vul ze in;'
         Write-Host ' - plak je Home Assistant-token achter HA_TOKEN= (en nergens anders);'
         Write-Host ' - tarieven naar HA (MQTT)? typ dan het wachtwoord van de HA-gebruiker achter MQTT_PASSWORD=;'
         Write-Host ' - dynamisch contract met een enever-token? typ dat dan achter ENEVER_TOKEN=;'
@@ -123,6 +140,8 @@ function Install-EnergieApp {
 
     # 4. Starten of bijwerken
     Stap 'De app ophalen en starten'
+    $oud = Versie
+    if ($oud) { Write-Host "Nu draait versie $oud." }
     Push-Location $map
     try {
         docker compose pull
@@ -146,6 +165,15 @@ function Install-EnergieApp {
     }
 
     Stap 'Klaar'
+    $nieuw = Versie
+    if ($oud -and $nieuw -and $oud -ne $nieuw) {
+        Write-Host "Bijgewerkt. Was: $oud; nu: $nieuw." -ForegroundColor Green
+        Write-Host 'Wat er sindsdien anders is (en of je iets moet doen): https://github.com/eclaassens/energie-installatie/blob/main/WIJZIGINGEN.md'
+    } elseif ($oud -and $oud -eq $nieuw) {
+        Write-Host "Je had de nieuwste versie al: $nieuw."
+    } elseif ($nieuw) {
+        Write-Host "Versie: $nieuw."
+    }
     Write-Host 'De app draait op http://localhost:8000 (ook na een herstart, zolang Docker Desktop meestart).' -ForegroundColor Green
     Write-Host 'De eerste keer haalt hij jaren aan meterstanden uit Home Assistant; dat duurt een paar minuten.'
     Write-Host 'Kies daarna bij Beheer > Sensoren je sensoren, vul bij Beheer > Instellingen je panelen en gascorrectie in,'
