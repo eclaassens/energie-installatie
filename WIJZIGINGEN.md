@@ -9,6 +9,7 @@ Nieuwste bovenaan.
 
 | Datum | Wat is er anders | Doen |
 |---|---|---|
+| 2026-12-08 | Maandbedrag (op Nu): nieuwe keuze **Wanneer betaal je**: elke maand op de dag waarop het afrekenjaar begon, of rond de laatste werkdag, vooruit voor de volgende maand (zo schrijven sommige leveranciers af). Bij een dynamisch contract rekent het maandbedrag nu per dag: de dagen die nog komen met de prijzen en het verbruik van dezelfde dag een jaar eerder, zodat de winter als winter telt. | Nu → Maandbedrag: kies bij **Wanneer betaal je** hoe de leverancier afschrijft (zie het bankafschrift), **Bewaren**. |
 | 2026-12-05 | Beheer: wat je vlak na **Bewaren** intypte, verdween soms weer. Opgelost. | — |
 | 2026-12-05 | Oude code opgeruimd. Een bestand in de importmap (stap 8) verhuist na het inlezen altijd naar `import/verwerkt`. | — |
 | 2026-12-04 | Thuisaccu (Verbruik → Accu): opbrengst en rendement tellen nu van het eerste tot het laatste moment dat de accu leeg was. Een accu die half vol uit de doos kwam, gaf eerst een rendement boven 100%. De accusimulaties (Nu, Accu) rekenen het huis **zonder** de accu die er al is. | Alleen met een thuisaccu: laat hem het rendement op Verbruik → Accu nakijken (meestal 75–90%). |

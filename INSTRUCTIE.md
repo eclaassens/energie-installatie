@@ -354,7 +354,9 @@ Data. Loop ze met de gebruiker door, in deze volgorde:
    | "weigert de verbinding … MQTT_USER en MQTT_PASSWORD ontbreken" | HA-gebruiker maken (stap 4b), invullen via het script |
    | "weigert gebruiker … klopt niet" | gebruikersnaam of wachtwoord nakijken; de gebruiker moet bestaan en mag niet uitgeschakeld zijn |
    | "geen antwoord van de broker" of "kan niet publiceren naar …" | draait de Mosquitto-add-on? klopt het IP-adres (zonder http en poort)? |
-6. **Maandbedrag** (op Nu): het termijnbedrag en de startdatum van het afrekenjaar, van de jaarnota.
+6. **Maandbedrag** (op Nu): het termijnbedrag en de startdatum van het afrekenjaar, van de jaarnota, en bij
+   **Wanneer betaal je** hoe de leverancier afschrijft: elke maand op de startdag, of rond de laatste werkdag vooruit
+   voor de volgende maand (zie het bankafschrift).
 7. **Bijwerken**: leg kort uit dat de app zelf meldt als er een nieuwe versie is, en dat hij dan dezelfde regel in
    PowerShell plakt (zie [Bijwerken](#bijwerken-naar-een-nieuwe-versie)).
 8. **Een sensor vervangen**: verdwijnt een gekozen sensor uit HA (integratie weg, hernoemd), dan meldt de app dat na
